@@ -160,7 +160,8 @@ def header(active):
           <span class="cart-count" data-cart-count>0</span>
         </a>
         <button type="button" class="icon-btn nav-toggle" aria-expanded="false" aria-controls="site-nav" aria-label="Menu">
-          {icon("menu")}
+          {icon("menu", "nav-toggle__open")}
+          {icon("close", "nav-toggle__close")}
         </button>
       </div>
     </div>

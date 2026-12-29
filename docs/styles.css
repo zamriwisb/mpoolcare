@@ -913,3 +913,8 @@ legend.form-card__title + * { clear: both; }
   html.js-reveal .section__title::before { transform: scaleX(0); transform-origin: left; transition: transform .5s .3s ease; }
   html.js-reveal .section__title.is-revealed::before { transform: none; }
 }
+
+/* Menu button: burger when closed, X when open */
+.nav-toggle .nav-toggle__close { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__open { display: none; }
+.nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
