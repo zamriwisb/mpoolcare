@@ -7,6 +7,8 @@ index.html (the homepage) is hand-written and is not touched by this script.
 Run:  python3 tools/build_pages.py
 All copy on these pages is dummy text unless it comes from homepage-brief.md.
 """
+import hashlib
+import re
 from pathlib import Path
 
 OUT = Path(__file__).resolve().parent.parent / "docs"
@@ -1470,6 +1472,17 @@ def pages_index():
     return page("pages", "Prototype pages", "Prototype sitemap.", "", body)
 
 
+def asset_version(name):
+    """Short content hash, so Cloudflare and browsers fetch a fresh copy after every change."""
+    return hashlib.sha1((OUT / name).read_bytes()).hexdigest()[:8]
+
+
+def version_assets(html):
+    for name in ("styles.css", "app.js"):
+        html = re.sub(r'(["\'])' + re.escape(name) + r'(\?v=[0-9a-f]+)?\1', r'\g<1>' + name + "?v=" + asset_version(name) + r"\1", html)
+    return html
+
+
 def main():
     files = {
         "shop.html": shop_page(),
@@ -1495,8 +1508,11 @@ def main():
         "pages.html": pages_index(),
     }
     for name, html in files.items():
-        (OUT / name).write_text(html, encoding="utf-8")
-    print(f"Wrote {len(files)} pages to {OUT}")
+        (OUT / name).write_text(version_assets(html), encoding="utf-8")
+    # The homepage is hand-written; only its asset links are updated here.
+    home = OUT / "index.html"
+    home.write_text(version_assets(home.read_text(encoding="utf-8")), encoding="utf-8")
+    print(f"Wrote {len(files)} pages to {OUT}, versioned assets in index.html too")
 
 
 if __name__ == "__main__":
