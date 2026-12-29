@@ -898,21 +898,18 @@ fieldset.form-card { margin-bottom: 1.25rem; }
 legend.form-card__title { float: left; width: 100%; font-weight: 800; }
 legend.form-card__title + * { clear: both; }
 
-/* ---------- Reveal on scroll (app.js marks elements below the fold) ---------- */
+/* ---------- Reveal on scroll ----------
+   The <head> script adds html.js-reveal before first paint, so nothing flickers.
+   app.js adds .is-revealed as each element enters the screen (first screen included).
+   If app.js never runs, the head script removes js-reveal after 2.5s so content shows.
+   Keep this list in step with REVEAL in app.js. */
 @media (prefers-reduced-motion: no-preference) {
-  [data-reveal] {
+  html.js-reveal :is(.hero__copy > *, .hero__media, .page-hero__inner > *, .shop-head > *, .cart-head > *, .trade-hero__inner > div > *, .trust__list li, .route-card, .section__title, .problem-card, .product-card, .review-card, .post-card, .post-feature, .guides-bar, .feature, .steps > li, .contact-card, .problem-block, .faq details, .help-band, .closing__inner, .ticks li, .form-card, .genuine, .split__media, .split .prose > p, .brand-row li, .store__info, .map-placeholder, .quote-layout > div > p, .contact-list li, .contractors__lead, .contractors .btn-row, .pdp__gallery, .pdp__info, .tabs, .article-head, .article-figure, .article-body, .toc, .stat, .table-wrap, .account-nav, .account-main__title, .cart-item, .summary, .checkout-login, .info-grid > *, .notice--wide, .shop-toolbar, .pagination, .search-guides, .legal-body, .confirm > *, .footer__grid > *) {
     opacity: 0; transform: translateY(24px);
     transition: opacity .6s cubic-bezier(.2, .7, .2, 1), transform .6s cubic-bezier(.2, .7, .2, 1);
     transition-delay: var(--reveal-delay, 0ms);
   }
-  [data-reveal].is-revealed { opacity: 1; transform: none; }
-  .section__title[data-reveal]::before { transform: scaleX(0); transform-origin: left; transition: transform .5s .25s ease; }
-  .section__title[data-reveal].is-revealed::before { transform: none; }
-
-  /* Hero: short fade-up on load; the image stays static so it paints immediately */
-  .hero__copy > *, .page-hero__inner > *, .shop-head > *, .trade-hero__inner > div > * { animation: rise .6s cubic-bezier(.2, .7, .2, 1) both; }
-  .hero__copy > :nth-child(2), .page-hero__inner > :nth-child(2), .shop-head > :nth-child(2), .trade-hero__inner > div > :nth-child(2) { animation-delay: .08s; }
-  .hero__copy > :nth-child(3), .page-hero__inner > :nth-child(3), .shop-head > :nth-child(3), .trade-hero__inner > div > :nth-child(3) { animation-delay: .16s; }
-  .hero__copy > :nth-child(4) { animation-delay: .24s; }
-  @keyframes rise { from { opacity: 0; transform: translateY(16px); } to { opacity: 1; transform: none; } }
+  html.js-reveal :is(.hero__copy > *, .hero__media, .page-hero__inner > *, .shop-head > *, .cart-head > *, .trade-hero__inner > div > *, .trust__list li, .route-card, .section__title, .problem-card, .product-card, .review-card, .post-card, .post-feature, .guides-bar, .feature, .steps > li, .contact-card, .problem-block, .faq details, .help-band, .closing__inner, .ticks li, .form-card, .genuine, .split__media, .split .prose > p, .brand-row li, .store__info, .map-placeholder, .quote-layout > div > p, .contact-list li, .contractors__lead, .contractors .btn-row, .pdp__gallery, .pdp__info, .tabs, .article-head, .article-figure, .article-body, .toc, .stat, .table-wrap, .account-nav, .account-main__title, .cart-item, .summary, .checkout-login, .info-grid > *, .notice--wide, .shop-toolbar, .pagination, .search-guides, .legal-body, .confirm > *, .footer__grid > *).is-revealed { opacity: 1; transform: none; }
+  html.js-reveal .section__title::before { transform: scaleX(0); transform-origin: left; transition: transform .5s .3s ease; }
+  html.js-reveal .section__title.is-revealed::before { transform: none; }
 }

@@ -224,6 +224,7 @@ def page(slug, title, desc, active, body, sticky_wa=True, extra_end=""):
   <meta name="description" content="{desc}">
   <!-- Prototype only: keep out of search results -->
   <meta name="robots" content="noindex, nofollow">
+  <script>document.documentElement.classList.add('js-reveal');setTimeout(function(){{if(!window.__revealReady)document.documentElement.classList.remove('js-reveal')}},2500)</script>
   <link rel="stylesheet" href="styles.css">
 </head>
 <body class="page-{slug}">

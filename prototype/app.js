@@ -318,35 +318,26 @@
 
 
   // ---------------------------------------------------------------- reveal on scroll
-  // Only elements that start below the first screen are hidden, so nothing visible
-  // at load ever flashes. Skipped entirely for reduced-motion users and old browsers.
+  // Keep REVEAL in step with the selector list in styles.css.
+  var REVEAL = '.hero__copy > *, .hero__media, .page-hero__inner > *, .shop-head > *, .cart-head > *, .trade-hero__inner > div > *, .trust__list li, .route-card, .section__title, .problem-card, .product-card, .review-card, .post-card, .post-feature, .guides-bar, .feature, .steps > li, .contact-card, .problem-block, .faq details, .help-band, .closing__inner, .ticks li, .form-card, .genuine, .split__media, .split .prose > p, .brand-row li, .store__info, .map-placeholder, .quote-layout > div > p, .contact-list li, .contractors__lead, .contractors .btn-row, .pdp__gallery, .pdp__info, .tabs, .article-head, .article-figure, .article-body, .toc, .stat, .table-wrap, .account-nav, .account-main__title, .cart-item, .summary, .checkout-login, .info-grid > *, .notice--wide, .shop-toolbar, .pagination, .search-guides, .legal-body, .confirm > *, .footer__grid > *';
+  window.__revealReady = true;
+  var root = document.documentElement;
   var reduce = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
-  if (!reduce && 'IntersectionObserver' in window) {
-    var targets = [
-      '.section__title', '.page-hero__inner', '.shop-head', '.trust__list li',
-      '.route-card', '.problem-card', '.product-card', '.review-card', '.post-card', '.post-feature',
-      '.feature', '.steps > li', '.contact-card', '.problem-block', '.faq details', '.help-band',
-      '.closing__inner', '.ticks li', '.form-card', '.genuine', '.split > *', '.brand-row li',
-      '.store > *', '.quote-layout > *', '.contractors > *', '.trade-hero__inner > *',
-      '.tabs', '.article-figure', '.article-body', '.toc', '.stat', '.table-wrap', '.cart-item',
-      '.summary', '.info-grid > *', '.notice--wide', '.footer__grid > *'
-    ].join(',');
-    var fold = window.innerHeight;
+  if (reduce || !('IntersectionObserver' in window)) {
+    root.classList.remove('js-reveal');
+  } else {
     var revealIO = new IntersectionObserver(function (entries) {
       entries.forEach(function (en) {
         if (!en.isIntersecting) return;
         en.target.classList.add('is-revealed');
         revealIO.unobserve(en.target);
       });
-    }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
-    document.querySelectorAll(targets).forEach(function (el) {
-      if (el.closest('[data-reveal]') || el.closest('.filters, .buy-bar')) return;
-      if (el.getBoundingClientRect().top < fold) return;
-      // Stagger siblings in the same row of a grid
+    }, { rootMargin: '0px 0px -6% 0px', threshold: 0.06 });
+    document.querySelectorAll(REVEAL).forEach(function (el) {
+      // Stagger siblings that reveal together (cards in a row, hero lines)
       var i = 0, sib = el;
-      while ((sib = sib.previousElementSibling)) { if (sib.matches(targets)) i++; }
-      el.style.setProperty('--reveal-delay', (i % 4) * 80 + 'ms');
-      el.setAttribute('data-reveal', '');
+      while ((sib = sib.previousElementSibling)) { if (sib.matches(REVEAL)) i++; }
+      el.style.setProperty('--reveal-delay', (i % 5) * 80 + 'ms');
       revealIO.observe(el);
     });
   }
