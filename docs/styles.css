@@ -918,3 +918,10 @@ legend.form-card__title + * { clear: both; }
 .nav-toggle .nav-toggle__close { display: none; }
 .nav-toggle[aria-expanded="true"] .nav-toggle__open { display: none; }
 .nav-toggle[aria-expanded="true"] .nav-toggle__close { display: block; }
+
+/* Official WhatsApp glyph: a filled shape, so override the outline-icon styles */
+svg.wa-icon { fill: currentColor !important; stroke: none !important; }
+.wa-sticky svg.wa-icon { width: 24px; height: 24px; }
+.pdp__ask svg.wa-icon, .buy-bar__wa svg.wa-icon { width: 20px; height: 20px; }
+.contact-card svg.wa-icon, .contact-list svg.wa-icon { color: var(--wa); }
+.contact-card .text-link { word-break: normal; overflow-wrap: anywhere; font-size: .9375rem; }
