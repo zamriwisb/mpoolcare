@@ -9,7 +9,7 @@ All copy on these pages is dummy text unless it comes from homepage-brief.md.
 """
 from pathlib import Path
 
-OUT = Path(__file__).resolve().parent.parent / "prototype"
+OUT = Path(__file__).resolve().parent.parent / "docs"
 
 # ---------------------------------------------------------------- dummy copy
 L_SHORT = "Lorem ipsum dolor sit amet, consectetur adipiscing elit."
